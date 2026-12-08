@@ -130,7 +130,8 @@
     if (!item.max_select) return;
     var inputs = [].slice.call(box.querySelectorAll("input"));
     var full = inputs.filter(function (i) { return i.checked; }).length >= item.max_select;
-    inputs.forEach(function (i) { i.disabled = full && !i.checked; });
+    // The exclusive option stays clickable when the limit is reached: picking it clears the others.
+    inputs.forEach(function (i) { i.disabled = full && !i.checked && i.value !== item.exclusive; });
   }
 
   function chipRow(item, cls) {
