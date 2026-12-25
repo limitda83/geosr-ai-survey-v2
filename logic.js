@@ -7,7 +7,7 @@
 (function (root) {
   "use strict";
 
-  // "before" | "open" | "after"; end is exclusive (2027-01-10 00:00 KST = 01-09 24:00).
+  // "before" | "open" | "after"; end is exclusive (2026-12-18 00:00 KST = 12-17 24:00).
   function windowState(now, win) {
     var t = now.getTime();
     if (t < Date.parse(win.start)) return "before";
